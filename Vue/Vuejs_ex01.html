@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vuejs 練習</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../css/allcss.css" />
+</head>
+
+<body>
+    <div class="container" id="app">
+        <div class="display-2 text-bg-success text-center py-3 fw700 my-3">{{ title }}</div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="" id="" v-model="checkboxM">
+                    <label for="" class="form-check-label">點麥當勞？</label>
+                </div>
+
+                <div v-if="checkboxM">
+                    <hr>
+                    <div class="form-check" v-for="(item, key) in foodlist">
+                        <!-- :value="item"：綁定的時候，大多都是綁定資料的所有資訊／欄位，後續資料處理會比較有彈性，資訊比較多，不會只綁定其中一個資訊／欄位 -->
+                        <input type="checkbox" class="form-check-input" name="" :id="key" :value="item" v-model="checkboxM_array">
+                        <label :for="key" class="form-check-label">{{ item.product }}</label>
+                    </div>
+                    <hr>
+                    <div class="h2 text-bg-primary text-center py-3 fw700 my-3">餐點確認</div>
+                    <ul class="list-group">
+                        <li class="list-group-item" v-for="(item, key) in checkboxM_array">
+                            {{ key + 1 }} : {{ item.product }} - {{ item.price }} 元
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const App = {
+            data() {
+                return {
+                    title: "點餐練習題",
+                    checkboxM: false,
+                    foodlist: [
+                        {
+                            product: "大麥克",
+                            price: 70
+                        },
+                        {
+                            product: "薯條(加大)",
+                            price: 50
+                        },
+                        {
+                            product: "冰炫風",
+                            price: 60
+                        },
+                    ],
+                    checkboxM_array: [],
+                }
+            }
+        }
+        Vue.createApp(App).mount("#app")
+    </script>
+</body>
+
+</html>

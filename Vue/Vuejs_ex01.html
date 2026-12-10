@@ -24,16 +24,47 @@
                     <hr>
                     <div class="form-check" v-for="(item, key) in foodlist">
                         <!-- :value="item"：綁定的時候，大多都是綁定資料的所有資訊／欄位，後續資料處理會比較有彈性，資訊比較多，不會只綁定其中一個資訊／欄位 -->
+                        <!-- :value：設定每個選項所代表的資料(這個item代表什麼資料) -->
+                        <!-- v-model：將選項的選擇狀態與指定變數雙向綁定(將選擇結果與checkboxM_array變數同步) -->
                         <input type="checkbox" class="form-check-input" name="" :id="key" :value="item" v-model="checkboxM_array">
-                        <label :for="key" class="form-check-label">{{ item.product }}</label>
+                        <label :for="key" class="form-check-label">{{ item.product }} - {{ item.price }} 元</label>
                     </div>
+
+                    <div class="mb-3">
+                        <label for="" class="form-label">請選擇飲料</label>
+                        <select name="" id="" class="form-select form-select-lg" v-model="selectM">
+                            <option :value="null">不選擇飲料</option>
+                            <option :value="item" v-for="(item, key) in drinklist">
+                                {{ key + 1 }}. {{ item.product }} - {{ item.price }} 元
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="" class="form-label">請選擇用餐方式</label>
+                        <!-- :id="'radio' + key"：因為id變數要獨一無二，如果只用key就會跟上面checkboxM的:id="key"重複 -->
+                        <div class="form-check" v-for="(item, key) in modelist">
+                            <input type="radio" class="form-check-input" name="" :id="'radio' + key" :value="item" v-model="radioM">
+                            <label :for="'radio' + key" class="form-label">{{ item.name }} - {{ item.price }} 元</label>
+                        </div>
+                    </div>
+
                     <hr>
                     <div class="h2 text-bg-primary text-center py-3 fw700 my-3">餐點確認</div>
                     <ul class="list-group">
                         <li class="list-group-item" v-for="(item, key) in checkboxM_array">
                             {{ key + 1 }} : {{ item.product }} - {{ item.price }} 元
                         </li>
+                        <li class="list-group-item" v-if="selectM">
+                            飲料: {{ selectM.product }} - {{ selectM.price }} 元
+                        </li>
+                        <li class="list-group-item" v-if="radioM">
+                            用餐方式: {{ radioM.name }} - {{ radioM.price }} 元
+                        </li>
                     </ul>
+                    <div class="h3 text-danger text-end my-3 fw600">
+                        總金額: <span class="h1">{{ totalPrice }}</span> 元
+                    </div>
                 </div>
 
             </div>
@@ -63,6 +94,64 @@
                         },
                     ],
                     checkboxM_array: [],
+                    drinklist: [
+                        {
+                            product: "可樂",
+                            price: 35
+                        },
+                        {
+                            product: "雪碧",
+                            price: 30
+                        },
+                        {
+                            product: "無糖綠茶",
+                            price: 25
+                        },
+                        {
+                            product: "冰咖啡",
+                            price: 55
+                        },
+                        {
+                            product: "珍珠奶茶",
+                            price: 45
+                        },
+                    ],
+                    selectM: null, //選取到的
+                    modelist: [
+                        {
+                            name: "內用",
+                            price: 0
+                        },
+                        {
+                            name: "外帶",
+                            price: 0
+                        },
+                        {
+                            name: "外送",
+                            price: 50
+                        }
+                    ],
+                    radioM: null, //選取到的
+                }
+            },
+            computed:{
+                totalPrice(){
+                    // ---餐點金額---
+                    // () => {}箭頭函式，替代function(){}
+                    // reduce()：逐筆處理陣列資料，累積成最終結果
+                    // total我們設定為0
+                    // 每次return的結果會成為下一次迴圈的total
+                    const foodTotal = this.checkboxM_array.reduce((total, item) => {
+                        return total + item.price
+                    }, 0)
+
+                    // ---飲料金額---
+                    const drinkTotal = this.selectM ? this.selectM.price : 0;
+
+                    // ---用餐方式費用---
+                    const modeTotal = this.radioM ? this.radioM.price : 0;
+
+                    return foodTotal + drinkTotal + modeTotal;
                 }
             }
         }

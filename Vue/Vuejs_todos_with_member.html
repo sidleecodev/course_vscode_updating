@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todos - 會員登入</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../css/all.min.css">
+    <link rel="stylesheet" href="../css/allcss.css" />
+    <style>
+        .completed {
+            text-decoration: line-through;
+            color: brown;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <section id="s02" class="bg-dark">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="#">
+                            <i class="fa-brands fa-connectdevelop fa-canvas-roomy fa-2x text-warning"></i>
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="#">
+                                        <i class="fa-solid fa-house fa-canvas-roomy text-danger"></i>首頁
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        <i class="fa-solid fa-house fa-canvas-roomy text-danger"></i>工作經驗
+                                    </a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        <i class="fa-solid fa-house fa-canvas-roomy text-danger"></i>專長項目
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">專長1</a></li>
+                                        <li><a class="dropdown-item" href="#">專長2</a></li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link disabled">Disabled</a>
+                                </li>
+                            </ul>
+                            <div>
+                                <button class="btn btn-outline-warning" data-bs-toggle="modal"
+                                    data-bs-target="#registerModal">註冊</button>
+                                <button class="btn btn-outline-success" data-bs-toggle="modal"
+                                    data-bs-target="#loginModal">登入</button>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <!-- 註冊 registerModal -->
+        <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+            data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header text-bg-warning">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">會員註冊</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <h1>會員條款與使用守則</h1>
+                                <p>1. 會員註冊
+                                    使用者應提供真實且正確的註冊資料，並妥善保管帳號及密碼，不得轉讓或提供他人使用。</p>
+                                <p>2. 使用規範
+                                    會員不得利用本平台從事詐騙、散布不實資訊、侵害他人權益或其他違反法律之行為。</p>
+                                <p>3. 個人資料保護
+                                    本平台將依相關法規妥善保護會員個人資料，未經同意不會任意提供予第三方。</p>
+                                <p>4. 會員權利與義務
+                                    會員應遵守平台規範，若有違規行為，本平台有權暫停或終止其會員資格。</p>
+                                <p>5. 條款修改與公告
+                                    本平台保留修改服務條款之權利，相關異動將於網站公告，會員繼續使用即視為同意更新內容。</p>
+                                <div class="mb-3">
+                                    <div class="form-check form-switch">
+                                        <input type="checkbox" checked class="form-check-input" id="switch01">
+                                        <label for="switch01" class="form-check-label">遵守</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">帳號</label>
+                                    <input type="text" class="form-control form-control-lg" id="username"
+                                        placeholder="姓名字串長度2~8字!">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">密碼</label>
+                                    <input type="password" class="form-control form-control-lg" id="password">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">確認密碼</label>
+                                    <input type="password" class="form-control form-control-lg" id="re-password">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control form-control-lg" id="email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                            data-bs-target="#loginModal">已經有帳號，直接登入。</a>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary">確認</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 登入 loginModal -->
+        <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+            data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header text-bg-success">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">會員登入</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">帳號</label>
+                            <input type="text" class="form-control" id="username" v-model="loginUsername">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">密碼</label>
+                            <input type="password" class="form-control" id="password" v-model="loginPassword">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                            data-bs-target="#registerModal">還沒有帳號，去註冊一個帳號。</a>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" @click="login">確認登入</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="display-3 text-center fw700 my-3">{{ title }}</div>
+            <div class="row">
+                <div class="col-12 py-5">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-addon1">待辦事項</span>
+                        <input type="text" class="form-control" v-model="newTodo" @keyup.enter="addTodo"
+                            @keyup.esc="newTodo = ''">
+                        <button class="btn btn-primary" @click="addTodo">新增</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <ul class="nav nav-tabs">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#" @click.prevent="status = '全部'"
+                                        :class="{ 'active' : status == '全部' }">全部</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#" @click.prevent="status = '進行中'"
+                                        :class="{ 'active' : status == '進行中' }">進行中</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#" @click.prevent="status = '已完成'"
+                                        :class="{ 'active' : status == '已完成' }">已完成</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group">
+                                <li class="list-group-item" v-for="item in filterTodos">
+                                    <!-- 如果不是正在編輯的資料，就顯示原本的清單 -->
+                                    <div class="d-flex justify-content-between align-items-center"
+                                        v-if="item.id != cacheItem.id">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" id=""
+                                                v-model="item.completed">
+                                            <label for="" class="form-check-label"
+                                                :class="{ 'completed' : item.completed }" @dblclick="editTodo(item)">{{
+                                                item.title }}</label>
+                                        </div>
+                                        <i class="fa-solid fa-trash-can text-danger" @click="removeTodo(item)"></i>
+                                    </div>
+                                    <!-- 如果是正在編輯的資料，就顯示輸入框 -->
+                                    <input type="text" class="form-control form-control-lg"
+                                        v-if="item.id == cacheItem.id" v-model="cacheTitle"
+                                        @keyup.enter="doneTodo(item)" @keyup.esc="cancelTodo(item)">
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <span>還有 <span class="h3 text-danger">{{ uncompletedNum }}</span> 筆任務未完成</span>
+                            <a href="#" class="text-decoration-none" @click.prevent="clearAllTodo">清除所有任務</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
+    <script>
+        const App = {
+            data() {
+                return {
+                    title: "待辦事項",
+                    todos: [
+                        {
+                            id: 1,
+                            title: "待辦事項01",
+                            completed: false,
+                        },
+                        {
+                            id: 2,
+                            title: "待辦事項02",
+                            completed: false,
+                        },
+                        {
+                            id: 3,
+                            title: "待辦事項03",
+                            completed: false,
+                        },
+                    ],
+                    newTodo: "",
+                    status: "全部",
+                    cacheTitle: "", //暫存正在編輯的文字內容
+                    cacheItem: [], //紀錄目前正在編輯哪一筆待辦事項
+                    loginUsername: "",
+                    loginPassword: "",
+                    apiUrl: "http://192.168.10.5:4003",
+                }
+            },
+            methods: {
+                addTodo() {
+                    const timestamp = Date.now();
+                    const mytitle = this.newTodo.trim();
+
+                    if (!mytitle) {
+                        return;
+                    }
+                    this.todos.push(
+                        {
+                            id: timestamp,
+                            title: mytitle,
+                            completed: false,
+                        }
+                    );
+                    this.newTodo = "";
+                },
+                // findIndex()：逐筆比對資料，回傳第一筆符合條件的索引值
+                // 如果找不到符合條件的資料，則回傳 -1
+                removeTodo(todo) {
+                    const removeIndex = this.todos.findIndex((item, index) => {
+                        return todo.id === item.id
+                    });
+                    // splice(起始索引值, 刪除數量)：直接修改原始陣列
+                    // 確認有找到資料後，再執行刪除
+                    this.todos.splice(removeIndex, 1);
+                },
+                clearAllTodo() {
+                    this.todos = [];
+                },
+                editTodo(item) {
+                    this.cacheTitle = item.title;
+                    this.cacheItem = item;
+                },
+                doneTodo(item) {
+                    // 將暫存的文字寫回原始資料
+                    item.title = this.cacheTitle;
+                    // 清空暫存文字
+                    this.cacheTitle = "";
+                    // 清除目前編輯的對象，離開編輯模式
+                    this.cacheItem = [];
+                },
+                cancelTodo(item) {
+                    this.cacheTitle = "";
+                    this.cacheItem = [];
+                },
+                login() {
+                    //整理傳送的資料
+                    const mydata = {
+                        username: this.loginUsername,
+                        password: this.loginPassword
+                    };
+
+                    // 傳遞至API執行登入行為
+                    // 除了使用ajax，也能使用axios，使用前需要去https://github.com/axios/axios 抓cdn並引用
+                    axios
+                        .post(`${this.apiUrl}/member/login`, mydata)
+                        .then(function (response) {
+                            console.log(response);
+                        })
+                        .catch(function (error) {
+                            console.log(error);
+                        })
+                        .finally(function () {
+                            // always executed
+                        });
+                },
+            },
+            computed: {
+                uncompletedNum() {
+                    return this.todos.filter((item) => {
+                        return item.completed === false
+                    }).length;
+                },
+                filterTodos() {
+                    if (this.status == '全部') {
+                        return this.todos;
+                    } else if (this.status == '進行中') {
+                        return this.todos.filter((item) => {
+                            return item.completed === false
+                        });
+                    } else if (this.status == '已完成') {
+                        return this.todos.filter((item) => {
+                            return item.completed === true
+                        });
+                    }
+                }
+            }
+        }
+        Vue.createApp(App).mount("#app")
+    </script>
+</body>
+
+</html>

@@ -61,10 +61,24 @@
                                 </li>
                             </ul>
                             <div>
-                                <button class="btn btn-outline-warning" data-bs-toggle="modal"
-                                    data-bs-target="#registerModal">註冊</button>
-                                <button class="btn btn-outline-success" data-bs-toggle="modal"
-                                    data-bs-target="#loginModal">登入</button>
+                                <!-- 尚未登入會出現以下內容 -->
+                                <div v-if="!isLogin">
+                                    <button class="btn btn-outline-warning me-2" data-bs-toggle="modal"
+                                        data-bs-target="#registerModal">註冊</button>
+                                    <button class="btn btn-outline-success" data-bs-toggle="modal"
+                                        data-bs-target="#loginModal">登入</button>
+                                </div>
+                                <!-- 已登入會出現以下內容 -->
+                                <div v-if="isLogin">
+                                    <span class="text-warning fw700 me-3">
+                                        歡迎會員: {{ loginUser.username }}
+                                    </span>
+                                    <span class="badge"
+                                        :class=" loginUser.role === 'admin' ? 'text-bg-danger' : 'text-bg-primary' ">
+                                        {{ loginUser.role }}
+                                    </span>
+                                    <button class="btn btn-outline-danger ms-2" @click="logout()">登出</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -106,11 +120,18 @@
                                 <div class="mb-3">
                                     <label for="username" class="form-label">帳號</label>
                                     <input type="text" class="form-control form-control-lg" id="username"
-                                        placeholder="姓名字串長度2~8字!">
+                                        placeholder="姓名字串長度2~8字!" v-model="registerUsername"
+                                        :class="{ 'is-valid' : flagUsername, 'is-invalid' : !flagUsername }">
+                                    <div class="valid-feedback">帳號格式正確</div>
+                                    <div class="invalid-feedback">帳號格式錯誤</div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="password" class="form-label">密碼</label>
-                                    <input type="password" class="form-control form-control-lg" id="password">
+                                    <input type="password" class="form-control form-control-lg" id="password"
+                                        v-model="registerPassword"
+                                        :class="{ 'is-valid' : flagPassword, 'is-invalid' : !flagPassword }">
+                                    <div class="valid-feedback">密碼格式正確</div>
+                                    <div class="invalid-feedback">密碼格式錯誤</div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="password" class="form-label">確認密碼</label>
@@ -127,7 +148,7 @@
                         <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
                             data-bs-target="#loginModal">已經有帳號，直接登入。</a>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                        <button type="button" class="btn btn-primary">確認</button>
+                        <button type="button" class="btn btn-primary" :disabled="!(flagUsername && flagPassword)" @click="register">確認</button>
                     </div>
                 </div>
             </div>
@@ -149,7 +170,8 @@
                         </div>
                         <div class="mb-3">
                             <label for="password" class="form-label">密碼</label>
-                            <input type="password" class="form-control" id="password" v-model="loginPassword">
+                            <input type="password" class="form-control" id="password" v-model="loginPassword"
+                                @keyup.enter="login">
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -157,12 +179,13 @@
                             data-bs-target="#registerModal">還沒有帳號，去註冊一個帳號。</a>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
                         <button type="button" class="btn btn-primary" @click="login">確認登入</button>
+
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="container">
+        <div class="container" v-if="isLogin">
             <div class="display-3 text-center fw700 my-3">{{ title }}</div>
             <div class="row">
                 <div class="col-12 py-5">
@@ -219,12 +242,45 @@
                 </div>
             </div>
         </div>
+
+        <div class="container my-5" v-else>
+            <div class="text-center">
+                <i class="fa-solid fa-lock fa-5x text-secondary"></i>
+                <div class="h2 fw700 mt-3">請先登入會員</div>
+                <p>登入後即可使用待辦事項管理功能</p>
+            </div>
+        </div>
     </div>
 
     <script src="../js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
+        // setCookie、getCookie從w3c複製來的
+        function setCookie(cname, cvalue, exdays) {
+            const d = new Date();
+            d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+            let expires = "expires=" + d.toUTCString();
+            document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+        }
+
+        function getCookie(cname) {
+            let name = cname + "=";
+            let decodedCookie = decodeURIComponent(document.cookie);
+            let ca = decodedCookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+
         const App = {
             data() {
                 return {
@@ -253,6 +309,12 @@
                     loginUsername: "",
                     loginPassword: "",
                     apiUrl: "http://192.168.10.5:4003",
+                    isLogin: false,
+                    loginUser: {},
+                    registerUsername: "",
+                    registerPassword: "",
+                    flagUsername: false,
+                    flagPassword: false,
                 }
             },
             methods: {
@@ -302,6 +364,9 @@
                     this.cacheItem = [];
                 },
                 login() {
+                    // vm使用可以到"清空表單"看原因
+                    const vm = this;
+                    console.log("vm的內容：", vm);
                     //整理傳送的資料
                     const mydata = {
                         username: this.loginUsername,
@@ -314,6 +379,189 @@
                         .post(`${this.apiUrl}/member/login`, mydata)
                         .then(function (response) {
                             console.log(response);
+
+                            // 取得登入憑證
+                            const token = response.data.user.auth_token
+                            if (!token) {
+                                Swal.fire({
+                                    title: "未取得憑證",
+                                    text: "登入失敗，未取得憑證",
+                                    icon: "error"
+                                });
+                                return
+                            }
+
+                            // 儲存到cookie
+                            // 簽證是auth_token，這裡會放到網頁上的cookie，為了讓別人看不出來，會取一個讓別人看不出來的名稱，例如uid01
+                            setCookie("uid01", token, 7);
+
+                            // 儲存到localStorage
+                            localStorage.setItem("uid01", token);
+
+                            // 更新登入狀態
+                            vm.isLogin = true;
+
+                            // 更新登入的會員資料
+                            vm.loginUser = response.data.user;
+                            console.log("vm.loginUser內容：", vm.loginUser)
+
+                            // 顯示登入成功的訊息
+                            Swal.fire({
+                                title: "登入成功",
+                                icon: "success"
+                            });
+
+                            // 關閉loginModal
+                            bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+
+                            // 清空表單
+                            // 如果用this.loginUsername = "";，因為this是指axios，裡面沒有loginUsername，所以自然不會清空表單，我們需要在login()裡加入const vm = this;，先把Username跟Password的欄位資訊丟進來
+                            vm.loginUsername = "";
+                            vm.loginPassword = "";
+                        })
+                        .catch(function (error) {
+                            console.log(error);
+                        })
+                        .finally(function () {
+                            // always executed
+                        });
+                },
+
+                checkToken() {
+                    const vm = this;
+
+                    // 從Cookie取得uid01(auth_token)
+                    const token = getCookie("uid01");
+                    if (!token) {
+                        return;
+                    }
+
+                    // 傳遞至後端API驗證登入狀態
+                    axios
+                        .get(`${vm.apiUrl}/member/checktoken`, {
+                            headers: {
+                                "Auth-Token": token,
+                                "Content-Type": "application/json"
+                            }
+                        })
+                        .then(function (response) {
+                            console.log(response);
+                            // 取得完整會員資料
+                            vm.loginUser = response.data.user
+                            // 更新登入狀態
+                            vm.isLogin = true
+                        })
+                        .catch(function (error) {
+                            console.log(error);
+                            if (error.response.status === 401) {
+                                vm.isLogin = false;
+                                vm.loginUser = {};
+
+                                // 清除Cookie
+                                setCookie("uid01", "", -1);
+
+                                // 清除localStorage
+                                localStorage.removeItem("uid01");
+                            }
+                        })
+                        .finally(function () {
+                            // always executed
+                        });
+                },
+                logout() {
+                    const vm = this;
+
+                    // 確認是否登出
+                    Swal.fire({
+                        title: "確認登出？",
+                        showDenyButton: false,
+                        showCancelButton: true,
+                        confirmButtonText: "確認",
+                        denyButtonText: `Don't save`,
+                        icon: "question"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // 取得登入憑證
+                            const token = getCookie("uid01");
+
+                            // 傳到後端API執行登出行為
+                            // 第二個{}是post什麼內容
+                            axios
+                                .post(`${vm.apiUrl}/member/logout`, {}, {
+                                    headers: {
+                                        "Auth-Token": token,
+                                        "Content-Type": "application/json"
+                                    }
+                                })
+                                .then(function (response) {
+                                    console.log(response);
+                                    // 清除cookie
+                                    setCookie("uid01", "", -1);
+                                    // 清除localStorage
+                                    localStorage.removeItem("uid01");
+                                    // 更新登入狀態
+                                    vm.isLogin = false;
+                                    vm.loginUser = {};
+
+                                    Swal.fire({
+                                        // 原本是title: "登出成功"，不過這是寫死的方法，可以使用以下寫法，使用後台flask的message訊息
+                                        title: response.data.message,
+                                        icon: "success"
+                                    });
+                                })
+                                .catch(function (error) {
+                                    console.log(error);
+                                    if (error.response.status === 401) {
+                                        vm.isLogin = false;
+                                        vm.loginUser = {};
+
+                                        // 清除Cookie
+                                        setCookie("uid01", "", -1);
+
+                                        // 清除localStorage
+                                        localStorage.removeItem("uid01");
+                                    }
+                                })
+                                .finally(function () {
+                                    // always executed
+                                });
+                        }
+                        else if (result.isDenied) {
+                            return;
+                        }
+                    });
+                },
+                register() {
+                    const vm = this;
+
+                    // 確認欄位驗證成功
+                    if (!(vm.flagUsername && vm.flagPassword)) {
+                        return;
+                    }
+
+                    // 整理傳送的資料（email沒有設計，這裡先寫死）
+                    const mydata = {
+                        username: vm.registerUsername,
+                        password: vm.registerPassword,
+                        email: 'test@test.com'
+                    };
+
+                    // 傳到後端API執行註冊
+                    axios
+                        .post(`${vm.apiUrl}/member`, mydata)
+                        .then(function (response) {
+                            console.log(response);
+                            Swal.fire({
+                                title: "註冊成功",
+                                icon: "success"
+                            });
+
+                            // 關閉registerModal
+                             bootstrap.Modal.getInstance(document.getElementById("registerModal")).hide();
+
+                            // 清空表單
+                            vm.registerUsername = "";
+                            vm.registerPassword = "";
                         })
                         .catch(function (error) {
                             console.log(error);
@@ -341,6 +589,24 @@
                             return item.completed === true
                         });
                     }
+                }
+            },
+            // 一開始要先做的事情(掛載)
+            mounted() {
+                this.checkToken();
+            },
+            // 監聽data
+            // newValue: 輸入的東西
+            watch: {
+                registerUsername(newValue) {
+                    const rule = /^[A-Za-z0-9]+$/;
+                    // test(): 測試newValue有沒有滿足rule規則，回傳boolean
+                    this.flagUsername = rule.test(newValue);
+                },
+                // 密碼至少一個大寫字母 一個小寫字母 一個數字 至少8個字
+                registerPassword(newValue) {
+                    const rule = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
+                    this.flagPassword = rule.test(newValue);
                 }
             }
         }
